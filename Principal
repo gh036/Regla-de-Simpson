@@ -1,0 +1,68 @@
+package dif_e_Integracion;
+
+public class Principal {
+    public static void main(String[] args) {
+        double a = 0.0;
+        double b = 2.0;
+        double tolerancia = 0.0001;
+
+        System.out.println("==========================================");
+        System.out.println("INTEGRACIÓN NUMÉRICA");
+        System.out.println("Función: f(x) = x² + 1");
+        System.out.printf("Intervalo: [%.1f , %.1f]%n", a, b);
+        System.out.printf("Tolerancia: %.4f%n", tolerancia);
+        System.out.println("==========================================\n");
+
+        // === MÉTODO DEL TRAPECIO COMPUESTO ===
+        System.out.println("--- MÉTODO DEL TRAPECIO COMPUESTO ---");
+        int nT = 2;
+        double intAntT = TrapecioCompuesto.trapecioCompuesto(a, b, nT);
+        double errT = 999.0;
+        int iterT = 0;
+
+        System.out.printf("%-8s %-12s %-12s%n", "n", "Integral", "Error");
+        System.out.println("------------------------------------------");
+        System.out.printf("%-8d %-12.6f %-12s%n", nT, intAntT, "---");
+
+        while (errT > tolerancia) {
+            nT *= 2;
+            double intNueT = TrapecioCompuesto.trapecioCompuesto(a, b, nT);
+            errT = Math.abs(intNueT - intAntT);
+            iterT++;
+            System.out.printf("%-8d %-12.6f %-12.6f%n", nT, intNueT, errT);
+            intAntT = intNueT;
+        }
+        System.out.printf("✅ Resultado: %.6f  | Subintervalos: %d  | Iteraciones: %d%n%n",
+                intAntT, nT, iterT + 1);
+
+        // === MÉTODO DE SIMPSON 1/3 COMPUESTO ===
+        System.out.println("--- MÉTODO DE SIMPSON 1/3 COMPUESTO ---");
+        int nS = 2;
+        double intAntS = SimpsonCompuesto.calcularSimpson(a, b, nS);
+        double errS = 999.0;
+        int iterS = 0;
+
+        System.out.printf("%-8s %-12s %-12s%n", "n", "Integral", "Error");
+        System.out.println("------------------------------------------");
+        System.out.printf("%-8d %-12.6f %-12s%n", nS, intAntS, "---");
+
+        while (errS > tolerancia) {
+            nS *= 2;
+            double intNueS = SimpsonCompuesto.calcularSimpson(a, b, nS);
+            errS = Math.abs(intNueS - intAntS);
+            iterS++;
+            System.out.printf("%-8d %-12.6f %-12.6f%n", nS, intNueS, errS);
+            intAntS = intNueS;
+        }
+        System.out.printf("✅ Resultado: %.6f  | Subintervalos: %d  | Iteraciones: %d%n%n",
+                intAntS, nS, iterS + 1);
+
+        // === COMPARACIÓN FINAL ===
+        System.out.println("==========================================");
+        System.out.println("📊 RESUMEN COMPARATIVO");
+        System.out.println("==========================================");
+        System.out.printf("Trapecio:     %d subintervalos, %d iteraciones%n", nT, iterT + 1);
+        System.out.printf("Simpson 1/3:  %d subintervalos, %d iteraciones%n", nS, iterS + 1);
+        System.out.println("✅ Simpson converge más rápido y con mayor precisión");
+    }
+}
