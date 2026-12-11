@@ -32,7 +32,7 @@ public class Principal {
             System.out.printf("%-8d %-12.6f %-12.6f%n", nT, intNueT, errT);
             intAntT = intNueT;
         }
-        System.out.printf("✅ Resultado: %.6f  | Subintervalos: %d  | Iteraciones: %d%n%n",
+        System.out.printf(" Resultado: %.6f  | Subintervalos: %d  | Iteraciones: %d%n%n",
                 intAntT, nT, iterT + 1);
 
         // === MÉTODO DE SIMPSON 1/3 COMPUESTO ===
@@ -54,12 +54,12 @@ public class Principal {
             System.out.printf("%-8d %-12.6f %-12.6f%n", nS, intNueS, errS);
             intAntS = intNueS;
         }
-        System.out.printf("✅ Resultado: %.6f  | Subintervalos: %d  | Iteraciones: %d%n%n",
+        System.out.printf(" Resultado: %.6f  | Subintervalos: %d  | Iteraciones: %d%n%n",
                 intAntS, nS, iterS + 1);
 
         // === COMPARACIÓN FINAL ===
         System.out.println("==========================================");
-        System.out.println("📊 RESUMEN COMPARATIVO");
+        System.out.println(" RESUMEN COMPARATIVO");
         System.out.println("==========================================");
         System.out.printf("Trapecio:     %d subintervalos, %d iteraciones%n", nT, iterT + 1);
         System.out.printf("Simpson 1/3:  %d subintervalos, %d iteraciones%n", nS, iterS + 1);
