@@ -10,7 +10,7 @@ public class SimpsonCompuesto {
         for (int k = 1; k < n; k++) {
             double xk = a + k * h;
 
-            // ✅ CÓDIGO COMPLETADO
+            //  CÓDIGO COMPLETADO
             if (k % 2 == 1) {
                 // Índice impar → coeficiente 4
                 sumaImpares += TrapecioCompuesto.funcion(xk);
